@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Hero | Premium Client-Side QR Code Generator</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Generate high-quality, customized QR codes instantly with logo overlays, custom colors, and WiFi/vCard templates. Fully client-side, secure, and fast.">
+  <meta name="author" content="Yash Sachin Kalyani">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="lucide.min.js"></script>
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="glow-bg glow-bg-1"></div>
+  <div class="glow-bg glow-bg-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon">
+          <i data-lucide="qr-code"></i>
+        </div>
+        <div class="logo-text">
+          <h1>QR <span class="text-gradient">Hero</span></h1>
+          <p class="tagline">Next-Gen Custom QR Codes</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="btn-hero-link">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Built for Digital Heroes</span>
+          <i data-lucide="external-link"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <div class="dashboard-grid">
+        <!-- Configuration Panel -->
+        <section class="panel-card config-panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><i data-lucide="sliders"></i> Configure QR Code</h2>
+          </div>
+          
+          <!-- Content Type Tabs -->
+          <div class="tabs-container">
+            <div class="tabs-scroll" style="position: relative;">
+              <div class="tab-indicator-pill"></div>
+              <button class="tab-btn active" data-type="text"><i data-lucide="align-left"></i> Text / URL</button>
+              <button class="tab-btn" data-type="wifi"><i data-lucide="wifi"></i> WiFi</button>
+              <button class="tab-btn" data-type="email"><i data-lucide="mail"></i> Email</button>
+              <button class="tab-btn" data-type="sms"><i data-lucide="message-square"></i> SMS</button>
+              <button class="tab-btn" data-type="phone"><i data-lucide="phone"></i> Phone</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Input Forms -->
+          <div class="forms-container">
+            <!-- Text/URL Form -->
+            <div class="input-group-wrapper active" id="form-text">
+              <label for="input-text">Text or URL</label>
+              <div class="textarea-container">
+                <textarea id="input-text" placeholder="Enter link or text here... e.g., https://digitalheroesco.com" rows="4"></textarea>
+                <div class="textarea-actions">
+                  <span class="char-count">0 characters</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- WiFi Form -->
+            <div class="input-group-wrapper" id="form-wifi">
+              <div class="form-grid">
+                <div class="input-field">
+                  <label for="wifi-ssid">Network Name (SSID)</label>
+                  <input type="text" id="wifi-ssid" placeholder="My Home WiFi">
+                </div>
+                <div class="input-field">
+                  <label for="wifi-password">Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="wifi-password" placeholder="WiFi Password">
+                    <button type="button" class="toggle-password"><i data-lucide="eye"></i></button>
+                  </div>
+                </div>
+                <div class="input-field">
+                  <label for="wifi-encryption">Security Type</label>
+                  <select id="wifi-encryption">
+                    <option value="WPA" selected>WPA/WPA2/WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">No Password (Open)</option>
+                  </select>
+                </div>
+                <div class="checkbox-field">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" id="wifi-hidden">
+                    <span class="checkmark"></span>
+                    <span class="checkbox-label">Hidden Network</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Form -->
+            <div class="input-group-wrapper" id="form-email">
+              <div class="form-grid">
+                <div class="input-field">
+                  <label for="email-to">Recipient Email</label>
+                  <input type="email" id="email-to" placeholder="recipient@example.com">
+                </div>
+                <div class="input-field">
+                  <label for="email-subject">Subject</label>
+                  <input type="text" id="email-subject" placeholder="Hello from QR Hero">
+                </div>
+                <div class="input-field full-width">
+                  <label for="email-body">Message Body</label>
+                  <textarea id="email-body" placeholder="Write your message here..." rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- SMS Form -->
+            <div class="input-group-wrapper" id="form-sms">
+              <div class="form-grid">
+                <div class="input-field">
+                  <label for="sms-phone">Phone Number</label>
+                  <input type="tel" id="sms-phone" placeholder="+1234567890">
+                </div>
+                <div class="input-field full-width">
+                  <label for="sms-message">Message Body</label>
+                  <textarea id="sms-message" placeholder="Message text..." rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone Form -->
+            <div class="input-group-wrapper" id="form-phone">
+              <div class="input-field">
+                <label for="phone-number">Phone Number</label>
+                <input type="tel" id="phone-number" placeholder="e.g., +1234567890">
+              </div>
+            </div>
+          </div>
+
+          <!-- Styling & Customization Options (Accordion) -->
+          <div class="customize-accordion">
+            <button class="accordion-trigger active" id="btn-accordion-style">
+              <span><i data-lucide="palette"></i> Design & Colors</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="accordion-content active" id="content-accordion-style">
+              <div class="color-options-grid">
+                <div class="color-control">
+                  <label>Foreground Color</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="color-dark" value="#0f172a">
+                    <input type="text" id="color-dark-hex" value="#0F172A" maxlength="7">
+                  </div>
+                </div>
+                <div class="color-control">
+                  <label>Background Color</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="color-light" value="#ffffff">
+                    <input type="text" id="color-light-hex" value="#FFFFFF" maxlength="7">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="presets-section">
+                <label>Theme Presets</label>
+                <div class="presets-container">
+                  <button type="button" class="preset-btn" data-dark="#0f172a" data-light="#ffffff" style="background: linear-gradient(135deg, #0f172a 50%, #ffffff 50%);"></button>
+                  <button type="button" class="preset-btn" data-dark="#6366f1" data-light="#ffffff" style="background: linear-gradient(135deg, #6366f1 50%, #ffffff 50%);"></button>
+                  <button type="button" class="preset-btn" data-dark="#10b981" data-light="#ffffff" style="background: linear-gradient(135deg, #10b981 50%, #ffffff 50%);"></button>
+                  <button type="button" class="preset-btn" data-dark="#ec4899" data-light="#ffffff" style="background: linear-gradient(135deg, #ec4899 50%, #ffffff 50%);"></button>
+                  <button type="button" class="preset-btn" data-dark="#f59e0b" data-light="#0f172a" style="background: linear-gradient(135deg, #f59e0b 50%, #0f172a 50%);"></button>
+                  <button type="button" class="preset-btn" data-dark="#ffffff" data-light="#0f172a" style="background: linear-gradient(135deg, #ffffff 50%, #0f172a 50%);"></button>
+                </div>
+              </div>
+
+              <div class="advanced-sliders">
+                <div class="slider-control">
+                  <div class="slider-header">
+                    <label for="qr-margin">Quiet Zone (Margin)</label>
+                    <span id="val-margin">4</span>
+                  </div>
+                  <input type="range" id="qr-margin" min="0" max="8" value="4">
+                </div>
+                <div class="slider-control">
+                  <div class="slider-header">
+                    <label for="qr-error">Error Correction Level</label>
+                    <span id="val-error">High (30%)</span>
+                  </div>
+                  <select id="qr-error">
+                    <option value="L">Low (7%)</option>
+                    <option value="M">Medium (15%)</option>
+                    <option value="Q">Quartile (25%)</option>
+                    <option value="H" selected>High (30%) - Recommended for Logos</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo Upload Accordion -->
+            <button class="accordion-trigger" id="btn-accordion-logo">
+              <span><i data-lucide="image"></i> Add Center Logo</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="accordion-content" id="content-accordion-logo">
+              <p class="logo-help-text">Upload a logo to embed in the center of the QR code. Ensure your Error Correction is set to High.</p>
+              <div class="logo-upload-zone" id="logo-dropzone">
+                <input type="file" id="logo-file" accept="image/*" class="file-hidden">
+                <div class="dropzone-content">
+                  <i data-lucide="upload-cloud" class="upload-icon"></i>
+                  <p class="dropzone-main-text">Drag & drop logo, or <span class="browse-link">browse</span></p>
+                  <p class="dropzone-sub-text">Supports PNG, JPG (SVG compatible)</p>
+                </div>
+              </div>
+
+              <div class="logo-preview-row hidden" id="logo-preview-row">
+                <div class="logo-thumbnail-wrapper">
+                  <img id="logo-img-preview" src="#" alt="Logo Preview">
+                  <button type="button" id="btn-remove-logo" class="remove-logo-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="logo-controls">
+                  <div class="slider-control">
+                    <div class="slider-header">
+                      <label for="logo-size">Logo Size Scale</label>
+                      <span id="val-logo-size">20%</span>
+                    </div>
+                    <input type="range" id="logo-size" min="10" max="30" value="20">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Button -->
+          <div class="action-footer">
+            <button type="button" id="btn-generate" class="btn-primary">
+              <span>Generate QR Code</span>
+              <i data-lucide="sparkles"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Preview & Action Panel -->
+        <section class="panel-card preview-panel">
+          <div class="panel-header">
+            <h2 class="panel-title"><i data-lucide="eye"></i> Live Preview</h2>
+            <span class="badge" id="qr-status-badge">Scannable</span>
+          </div>
+
+          <div class="preview-inner">
+            <!-- QR Display Card -->
+            <div class="qr-card">
+              <div class="qr-canvas-container" id="qr-result-container">
+                <!-- A real Canvas will be injected here via app.js -->
+                <canvas id="qr-canvas"></canvas>
+                <div class="loading-overlay hidden" id="qr-loader">
+                  <div class="spinner"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="export-actions-grid">
+              <button id="btn-download-png" class="btn-action btn-download">
+                <i data-lucide="download"></i>
+                <span>Download PNG</span>
+              </button>
+              <button id="btn-copy-clipboard" class="btn-action btn-secondary">
+                <i data-lucide="copy"></i>
+                <span>Copy Image</span>
+              </button>
+              <button id="btn-share-qr" class="btn-action btn-secondary">
+                <i data-lucide="share-2"></i>
+                <span>Share QR</span>
+              </button>
+            </div>
+
+            <!-- Meta info details -->
+            <div class="qr-meta-info">
+              <div class="meta-item">
+                <span class="meta-label">Format</span>
+                <span class="meta-val">PNG 1000px</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Data Density</span>
+                <span class="meta-val" id="meta-density">Low</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Client Security</span>
+                <span class="meta-val text-success"><i data-lucide="shield-check" class="inline-icon"></i> 100% Local</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- History Section -->
+      <section class="panel-card history-section">
+        <div class="panel-header">
+          <h2 class="panel-title"><i data-lucide="history"></i> Recently Generated</h2>
+          <button id="btn-clear-history" class="btn-text-only"><i data-lucide="trash-2"></i> Clear History</button>
+        </div>
+        <div class="history-list" id="history-container">
+          <div class="empty-history">
+            <i data-lucide="history" class="empty-icon"></i>
+            <p>Your generated QR codes will appear here for quick access</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p class="copyright">&copy; 2026 QR Hero. Created with precision by <span class="designer-name">Yash Sachin Kalyani</span>.</p>
+        <div class="footer-links">
+          <a href="mailto:yashkalyani090@gmail.com" class="footer-link">
+            <i data-lucide="mail"></i>
+            <span>yashkalyani090@gmail.com</span>
+          </a>
+          <span class="divider">|</span>
+          <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="footer-link-highlight">
+            <span>Built for Digital Heroes</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- QR Code generation scripts -->
+  <script src="qrcode.min.js"></script>
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
